@@ -15,6 +15,8 @@ RUN pip install -e 'git+https://github.com/ckan/ckanext-geoview.git@v0.3.1#egg=c
 ### Scheming - dataset and organisation schemas (ckan/schemas) ###
 RUN pip install -e 'git+https://github.com/ckan/ckanext-scheming.git@release-3.1.0#egg=ckanext-scheming'
 COPY --chown=ckan-sys:ckan-sys schemas ${APP_DIR}/schemas
+### Pages - static pages and blog ("Актуално", news) ###
+RUN pip install -e 'git+https://github.com/ckan/ckanext-pages.git@v0.5.2#egg=ckanext-pages'
 
 # Copy custom initialization scripts
 COPY --chown=ckan-sys:ckan-sys docker-entrypoint.d/* /docker-entrypoint.d/
